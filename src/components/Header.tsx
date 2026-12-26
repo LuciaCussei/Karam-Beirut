@@ -1,0 +1,122 @@
+import { Home } from "lucide-react";
+import { Link } from "react-router-dom";
+import { RESTAURANT_CONFIG } from "../data/restaurant";
+import { useI18n } from "../i18n/I18nContext";
+import { prefetchAllRoutes } from "../utils/routePrefetch";
+import { LanguageSelector } from "./LanguageSelector";
+
+interface HeaderProps {
+  menuOpen: boolean;
+  onOpenMenu: () => void;
+  selectedLanguage?: string;
+  onSelectLanguage?: (code: string) => void;
+  showHomeLink?: boolean;
+  overlayOnHero?: boolean;
+}
+
+export function Header({
+  menuOpen,
+  onOpenMenu,
+  onSelectLanguage,
+  showHomeLink = false,
+  overlayOnHero = false,
+}: HeaderProps) {
+  const { t } = useI18n();
+
+  if (overlayOnHero) {
+    return (
+      <header className="karam-hero-header-enter pointer-events-none absolute top-3 right-2.5 left-2.5 z-30 sm:top-4 sm:right-5 sm:left-5 md:top-5 md:right-8 md:left-8">
+        <div className="pointer-events-auto mx-auto flex h-[50px] w-full max-w-5xl items-center justify-between gap-2 rounded-full border border-[#f5d76e]/28 bg-[linear-gradient(145deg,rgba(var(--karam-glass-r),var(--karam-glass-g),var(--karam-glass-b),0.26)_0%,rgba(22,18,8,0.62)_100%)] px-2.5 shadow-[0_6px_22px_rgba(0,0,0,0.34)] backdrop-blur-[3px] sm:h-[58px] sm:gap-3 sm:px-4 sm:backdrop-blur-[6px] md:h-[66px] md:px-6">
+          {/* Left: Round golden emblem + gold italic Karam Beirut */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1a1408]/68 p-1 ring-[2px] ring-[#f3d160] shadow-[0_2px_10px_rgba(0,0,0,0.4)] sm:h-10 sm:w-10 md:h-11 md:w-11">
+              <img
+                src="/assets/optimized/brand/karam-emblem.webp"
+                width={320}
+                height={286}
+                alt={t.about.emblemAlt}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <span className="karam-gold-text font-script truncate px-0.5 text-[23px] leading-tight sm:px-1 sm:text-[32px] md:text-[38px]">
+              {RESTAURANT_CONFIG.name}
+            </span>
+          </div>
+
+          {/* Right: Compact golden language selector + 3-bar hamburger */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <LanguageSelector compact onSelectLanguage={onSelectLanguage} />
+
+            <button
+              type="button"
+              aria-label={t.nav.openMenuAria}
+              aria-expanded={menuOpen}
+              onClick={onOpenMenu}
+              onPointerEnter={prefetchAllRoutes}
+              onFocus={prefetchAllRoutes}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform duration-100 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-[#f5c928] sm:h-11 sm:w-11"
+            >
+              <svg
+                viewBox="0 0 36 26"
+                className="h-[20px] w-[27px] drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:h-[25px] sm:w-[32px]"
+                fill="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="heroGoldMenuBars" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#fbf0c4" />
+                    <stop offset="50%" stopColor="#e7c673" />
+                    <stop offset="100%" stopColor="#c99d4a" />
+                  </linearGradient>
+                </defs>
+                <rect x="2" y="2" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
+                <rect x="2" y="11.4" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
+                <rect x="2" y="20.8" width="32" height="3.2" rx="1.2" fill="url(#heroGoldMenuBars)" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+      <div className="pointer-events-auto flex items-center gap-3">
+        <button
+          type="button"
+          aria-label={t.nav.openMenuAria}
+          aria-expanded={menuOpen}
+          onClick={onOpenMenu}
+          onPointerEnter={prefetchAllRoutes}
+          onFocus={prefetchAllRoutes}
+          className="karam-social-btn flex h-10 w-10 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-[#fbf0c4]"
+        >
+          <svg
+            viewBox="0 0 28 22"
+            className="h-4.5 w-5"
+            fill="none"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="26" height="3.4" rx="1.7" fill="#1a1204" />
+            <rect x="1" y="9.3" width="26" height="3.4" rx="1.7" fill="#1a1204" />
+            <rect x="1" y="17.6" width="26" height="3.4" rx="1.7" fill="#1a1204" />
+          </svg>
+        </button>
+
+        {showHomeLink && (
+          <Link
+            to="/"
+            className="karam-gold-btn flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold text-[#1a1204]"
+          >
+            <Home className="h-3.5 w-3.5 text-[#1a1204]" strokeWidth={2.4} aria-hidden="true" />
+            <span>{t.nav.home}</span>
+          </Link>
+        )}
+      </div>
+
+      {/* Golden Language Selector Pill */}
+      <LanguageSelector onSelectLanguage={onSelectLanguage} />
+    </header>
+  );
+}
