@@ -428,20 +428,39 @@ export function GoldenGoogleMap({
   }, [onPlaceResolved]);
 
   if (!apiKey) {
+    const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(
+      "Karam Beirut The Dubai Mall Dubai United Arab Emirates"
+    )}&z=16&output=embed`;
     return (
-      <div className="flex min-h-[340px] flex-col items-center justify-center gap-3 bg-[#001d15] p-6 text-center text-[#f3dc93]">
-        <MapPin className="h-9 w-9 text-[#e7c673]" aria-hidden="true" />
-        <p className="font-display-serif text-xl font-bold text-[#fbf0c4]">{venueName}</p>
-        <p className="text-sm text-[#e0bf6c]">{floorLabel}</p>
-        <a
-          href={fallbackDirectionsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="karam-gold-btn mt-2 inline-flex items-center gap-1.5 rounded-full px-6 py-2.5 text-sm font-bold text-[#1a1204]"
-        >
-          <span>Open in Google Maps</span>
-          <ExternalLink className="h-4 w-4 text-[#1a1204]" aria-hidden="true" />
-        </a>
+      <div className="relative h-[380px] w-full overflow-hidden bg-[#08120e] sm:h-[440px] md:h-full md:min-h-[520px]">
+        <iframe
+          title={venueName}
+          src={embedSrc}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+          className="h-full w-full border-0 [filter:grayscale(0.28)_contrast(1.06)_brightness(0.9)]"
+        />
+        <div className="karam-liquid-glass absolute right-3 bottom-3 left-3 z-20 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3.5 py-2.5 sm:right-auto sm:max-w-[380px] sm:flex-nowrap">
+          <div className="flex min-w-0 items-center gap-2">
+            <MapPin className="h-4.5 w-4.5 shrink-0 text-[#e7c673]" aria-hidden="true" />
+            <div className="min-w-0">
+              <p className="font-display-serif truncate text-[13.5px] font-bold text-[#fbf0c4]">
+                {venueName}
+              </p>
+              <p className="truncate text-[11px] text-[#e7c673]">{floorLabel}</p>
+            </div>
+          </div>
+          <a
+            href={fallbackDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="karam-gold-btn inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11.5px] font-bold text-[#1a1204]"
+          >
+            <span>Open in Google Maps</span>
+            <ExternalLink className="h-3.5 w-3.5 text-[#1a1204]" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     );
   }

@@ -56,6 +56,8 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           globIgnores: ['**/assets/aistudio/**', '**/node_modules/**'],
           cleanupOutdatedCaches: true,
+          skipWaiting: true,
+          clientsClaim: true,
           navigateFallback: 'index.html',
           runtimeCaching: [
             {
@@ -63,7 +65,7 @@ export default defineConfig(() => {
                 /\/assets\/(?:menu-real|optimized|dishes)\/.*\.(?:webp|png|jpg|jpeg)(?:\?.*)?$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'karam-images-cache-v4',
+                cacheName: 'karam-images-cache-v5',
                 expiration: {
                   maxEntries: 600,
                   maxAgeSeconds: 60 * 60 * 24 * 30, // 30 days

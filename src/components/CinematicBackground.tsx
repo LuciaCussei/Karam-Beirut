@@ -17,18 +17,18 @@ interface CinematicBackgroundProps {
 
 // Measured dominant RGB + calibrated readability veil for each of the 12 floral slides
 const SLIDE_TINT_PALETTE: ReadonlyArray<{ r: number; g: number; b: number; veil: string }> = [
-  { r: 100, g: 102, b: 108, veil: "0.28" }, // slide-01 cool slate mist
-  { r: 118, g: 20, b: 11, veil: "0.26" },   // slide-02 crimson rose
-  { r: 196, g: 162, b: 108, veil: "0.40" }, // slide-03 warm champagne ivory (stronger veil for crisp gold text)
-  { r: 80, g: 131, b: 200, veil: "0.32" },  // slide-04 cobalt sky blue
-  { r: 48, g: 33, b: 35, veil: "0.24" },    // slide-05 velvet plum charcoal
-  { r: 55, g: 33, b: 43, veil: "0.24" },    // slide-06 burgundy orchid
-  { r: 112, g: 12, b: 23, veil: "0.24" },   // slide-07 ruby petal
-  { r: 100, g: 18, b: 21, veil: "0.24" },   // slide-08 garnet blossom
-  { r: 34, g: 67, b: 38, veil: "0.24" },    // slide-09 emerald leaf
-  { r: 133, g: 14, b: 18, veil: "0.26" },   // slide-10 crimson velvet
-  { r: 135, g: 115, b: 28, veil: "0.32" },  // slide-11 golden botanical
-  { r: 36, g: 107, b: 37, veil: "0.26" },   // slide-12 botanical green
+  { r: 100, g: 102, b: 108, veil: "0.38" }, // slide-01 cool slate mist
+  { r: 118, g: 20, b: 11, veil: "0.36" },   // slide-02 crimson rose
+  { r: 196, g: 162, b: 108, veil: "0.46" }, // slide-03 warm champagne ivory (stronger veil for crisp gold text)
+  { r: 80, g: 131, b: 200, veil: "0.40" },  // slide-04 cobalt sky blue
+  { r: 48, g: 33, b: 35, veil: "0.34" },    // slide-05 velvet plum charcoal
+  { r: 55, g: 33, b: 43, veil: "0.34" },    // slide-06 burgundy orchid
+  { r: 112, g: 12, b: 23, veil: "0.36" },   // slide-07 ruby petal
+  { r: 100, g: 18, b: 21, veil: "0.36" },   // slide-08 garnet blossom
+  { r: 34, g: 67, b: 38, veil: "0.34" },    // slide-09 emerald leaf
+  { r: 133, g: 14, b: 18, veil: "0.36" },   // slide-10 crimson velvet
+  { r: 135, g: 115, b: 28, veil: "0.40" },  // slide-11 golden botanical
+  { r: 36, g: 107, b: 37, veil: "0.36" },   // slide-12 botanical green
 ];
 
 function applyAdaptiveGlassTint(index: number): void {
