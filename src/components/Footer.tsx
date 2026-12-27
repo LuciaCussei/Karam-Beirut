@@ -49,7 +49,7 @@ export function Footer({ onUnconfiguredAction, showSubNav = false }: FooterProps
                 onClick={openCookiePreferences}
                 className="underline decoration-[#e0bf6c]/55 underline-offset-2 transition hover:text-[#fbf0c4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673]"
               >
-                Cookie Preferences
+                {t.cookies.preferences}
               </button>
             </p>
           </StaggerItem>

@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import {
+  Calendar,
   CheckCircle2,
+  Clock,
   MessageCircle,
   Minus,
   Plus,
@@ -47,11 +49,15 @@ export function BookingPage({
   const {
     customerName,
     customerPhone,
+    bookingDate,
+    bookingTime,
     guestCount,
     selectedDishIds,
     message,
     setCustomerName,
     setCustomerPhone,
+    setBookingDate,
+    setBookingTime,
     setGuestCount,
     setMessage,
     removeDish,
@@ -73,19 +79,37 @@ export function BookingPage({
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
+  const dateInputRef = useRef<HTMLInputElement>(null);
+  const timeInputRef = useRef<HTMLInputElement>(null);
 
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [sentNotice, setSentNotice] = useState(false);
 
+  const todayIso = useMemo(() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }, []);
+
   const trimmedName = customerName.trim();
   const trimmedPhone = customerPhone.trim();
+  const trimmedDate = bookingDate.trim();
+  const trimmedTime = bookingTime.trim();
   const isPhoneValid = trimmedPhone.replace(/[^\d]/g, "").length >= 6;
-  const isFormValid = trimmedName.length > 0 && isPhoneValid;
+  const isFormValid =
+    trimmedName.length > 0 &&
+    isPhoneValid &&
+    trimmedDate.length > 0 &&
+    trimmedTime.length > 0;
 
   const whatsappUrl = useMemo(() => {
     const text = buildWhatsAppBookingMessage({
       customerName: trimmedName,
       customerPhone: trimmedPhone,
+      bookingDate: trimmedDate,
+      bookingTime: trimmedTime,
       guestCount,
       selectedDishes: selectedDishes.map((dish) => ({
         dishId: dish.id,
@@ -97,6 +121,8 @@ export function BookingPage({
         title: t.booking.whatsAppTitle,
         name: t.booking.whatsAppName,
         phone: t.booking.whatsAppPhone,
+        date: t.booking.whatsAppDate,
+        time: t.booking.whatsAppTime,
         guests: t.booking.whatsAppGuests,
         person: t.booking.person,
         people: t.booking.people,
@@ -105,7 +131,17 @@ export function BookingPage({
       },
     });
     return buildWhatsAppUrl(RESTAURANT_CONFIG.whatsappPhone, text);
-  }, [trimmedName, trimmedPhone, guestCount, selectedDishes, message, code, t.booking]);
+  }, [
+    trimmedName,
+    trimmedPhone,
+    trimmedDate,
+    trimmedTime,
+    guestCount,
+    selectedDishes,
+    message,
+    code,
+    t.booking,
+  ]);
 
   const handleValidationCheck = (e?: React.MouseEvent | React.FormEvent) => {
     if (!trimmedName) {
@@ -120,6 +156,20 @@ export function BookingPage({
       setSentNotice(false);
       setErrorMessage(t.booking.errorPhone);
       phoneInputRef.current?.focus();
+      return false;
+    }
+    if (!trimmedDate) {
+      e?.preventDefault();
+      setSentNotice(false);
+      setErrorMessage(t.booking.errorDate);
+      dateInputRef.current?.focus();
+      return false;
+    }
+    if (!trimmedTime) {
+      e?.preventDefault();
+      setSentNotice(false);
+      setErrorMessage(t.booking.errorTime);
+      timeInputRef.current?.focus();
       return false;
     }
     if (!whatsappUrl) {
@@ -199,6 +249,8 @@ export function BookingPage({
                 openWhatsAppBooking(RESTAURANT_CONFIG.whatsappPhone, {
                   customerName: trimmedName,
                   customerPhone: trimmedPhone,
+                  bookingDate: trimmedDate,
+                  bookingTime: trimmedTime,
                   guestCount,
                   selectedDishes: selectedDishes.map((dish) => ({
                     dishId: dish.id,
@@ -210,6 +262,8 @@ export function BookingPage({
                     title: t.booking.whatsAppTitle,
                     name: t.booking.whatsAppName,
                     phone: t.booking.whatsAppPhone,
+                    date: t.booking.whatsAppDate,
+                    time: t.booking.whatsAppTime,
                     guests: t.booking.whatsAppGuests,
                     person: t.booking.person,
                     people: t.booking.people,
@@ -260,6 +314,48 @@ export function BookingPage({
                 className="karam-liquid-input mt-1.5 w-full rounded-xl px-4 py-3 text-[16px] text-[#fcf0c6] placeholder-[#f3dc93]/60 focus:outline-none"
               />
             </label>
+
+            {/* Date & Time (Both Required) */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="karam-typo-rise font-body-serif inline-flex items-center gap-2 text-[15px] font-semibold text-[#fbf0c4]">
+                  <Calendar className="h-4 w-4 text-[#e7c673]" aria-hidden="true" />
+                  {t.booking.dateLabel}
+                </span>
+                <input
+                  ref={dateInputRef}
+                  type="date"
+                  required
+                  min={todayIso}
+                  value={bookingDate}
+                  onChange={(e) => {
+                    setBookingDate(e.target.value);
+                    if (errorMessage) setErrorMessage(null);
+                    if (sentNotice) setSentNotice(false);
+                  }}
+                  className="karam-liquid-input mt-1.5 w-full rounded-xl px-4 py-3 text-[16px] text-[#fcf0c6] tabular-nums [color-scheme:dark] focus:outline-none"
+                />
+              </label>
+
+              <label className="block">
+                <span className="karam-typo-rise font-body-serif inline-flex items-center gap-2 text-[15px] font-semibold text-[#fbf0c4]">
+                  <Clock className="h-4 w-4 text-[#e7c673]" aria-hidden="true" />
+                  {t.booking.timeLabel}
+                </span>
+                <input
+                  ref={timeInputRef}
+                  type="time"
+                  required
+                  value={bookingTime}
+                  onChange={(e) => {
+                    setBookingTime(e.target.value);
+                    if (errorMessage) setErrorMessage(null);
+                    if (sentNotice) setSentNotice(false);
+                  }}
+                  className="karam-liquid-input mt-1.5 w-full rounded-xl px-4 py-3 text-[16px] text-[#fcf0c6] tabular-nums [color-scheme:dark] focus:outline-none"
+                />
+              </label>
+            </div>
 
             {/* Number of Guests */}
             <div>

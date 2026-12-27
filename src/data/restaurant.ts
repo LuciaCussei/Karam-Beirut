@@ -80,6 +80,8 @@ export interface WhatsAppBookingLabels {
   title: string;
   name: string;
   phone: string;
+  date: string;
+  time: string;
   guests: string;
   person: string;
   people: string;
@@ -90,6 +92,8 @@ export interface WhatsAppBookingLabels {
 export interface WhatsAppBookingPayload {
   customerName: string;
   customerPhone: string;
+  bookingDate?: string;
+  bookingTime?: string;
   guestCount: number;
   selectedDishes: BookingDishSelection[];
   message?: string;
@@ -116,7 +120,6 @@ export const RESTAURANT_CONFIG: RestaurantConfig = {
   },
   languages: [
     { code: "en", label: "English", isConfigured: true },
-    { code: "ar-LB", label: "لبناني", isConfigured: true },
     { code: "ar", label: "العربية", isConfigured: true },
   ],
   aboutSections: [
@@ -240,6 +243,8 @@ export function buildWhatsAppBookingMessage(payload: WhatsAppBookingPayload): st
     title: `${RESTAURANT_CONFIG.name} (${RESTAURANT_CONFIG.mallSignageLabel})`,
     name: "Name",
     phone: "Phone",
+    date: "Date",
+    time: "Time",
     guests: "Guests",
     person: "person",
     people: "people",
@@ -251,8 +256,16 @@ export function buildWhatsAppBookingMessage(payload: WhatsAppBookingPayload): st
     "",
     `${labels.name}: ${payload.customerName.trim()}`,
     `${labels.phone}: ${payload.customerPhone.trim()}`,
-    `${labels.guests}: ${guests} ${guests === 1 ? labels.person : labels.people}`,
   ];
+
+  if (payload.bookingDate && payload.bookingDate.trim()) {
+    lines.push(`${labels.date}: ${payload.bookingDate.trim()}`);
+  }
+  if (payload.bookingTime && payload.bookingTime.trim()) {
+    lines.push(`${labels.time}: ${payload.bookingTime.trim()}`);
+  }
+
+  lines.push(`${labels.guests}: ${guests} ${guests === 1 ? labels.person : labels.people}`);
 
   if (payload.selectedDishes.length > 0) {
     lines.push("", `${labels.selectedDishes}:`);

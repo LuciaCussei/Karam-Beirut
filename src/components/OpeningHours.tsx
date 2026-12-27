@@ -49,7 +49,7 @@ export function OpeningHours({ onUnconfiguredAction, showCookieLink = false }: O
               onClick={openCookiePreferences}
               className="font-ui text-[11.5px] font-medium text-[#f3dc93]/85 underline decoration-[#e7c673]/55 underline-offset-2 transition hover:text-[#fbf0c4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e7c673]"
             >
-              Cookie Preferences
+              {t.cookies.preferences}
             </button>
           </div>
         )}

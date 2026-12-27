@@ -28,7 +28,7 @@ const STORAGE_KEY = "karam-beirut-language";
 function readInitialLanguage(): LanguageCode {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "ar-LB" || saved === "ar") return saved;
+    if (saved === "ar" || saved === "ar-LB") return "ar";
   } catch {
     // Ignore privacy-mode storage errors
   }

@@ -30,7 +30,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-1",
     image: "/assets/optimized/cinematic/featured-batch-1.webp",
-    alt: "Pastéis mistos libaneses (kibbeh, sambousek, rolinhos de queijo) e grelhados mistos na brasa",
+    alt: "Assorted Lebanese pastries (kibbeh, sambousek, cheese rolls) and charcoal mixed grills at Karam Beirut",
     frameClass: "block aspect-[2/3] w-full max-w-[840px]",
     width: 960,
     height: 1440,
@@ -39,7 +39,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-2",
     image: "/assets/optimized/cinematic/featured-batch-2.webp",
-    alt: "Tabule fresco, frigideiras com manakish e pequeno-almoço libanês completo na esplanada",
+    alt: "Fresh tabbouleh, hot cast-iron skillets with manakish, and full Lebanese breakfast on the terrace",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1050] w-full max-w-[840px]",
     width: 960,
     height: 1050,
@@ -48,7 +48,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-3",
     image: "/assets/optimized/cinematic/featured-batch-3.webp",
-    alt: "Camarões grelhados com limão grelhado, cenoura ralada, alface fresca e dois molhos",
+    alt: "Grilled jumbo shrimp with charred lemon, shredded carrot, crisp lettuce, and signature sauces",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1035] w-full max-w-[840px]",
     width: 960,
     height: 1035,
@@ -57,7 +57,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-4",
     image: "/assets/optimized/cinematic/featured-batch-4.webp",
-    alt: "Prato de entradas libanesas com pastéis mistos, tabule fresco e homus cremoso",
+    alt: "Lebanese hot starters platter paired with fresh tabbouleh and creamy hummus with chickpeas",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1111] w-full max-w-[840px]",
     width: 960,
     height: 1111,
@@ -66,7 +66,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-5",
     image: "/assets/optimized/cinematic/featured-batch-5.webp",
-    alt: "Kafta libanesa grelhada na brasa com limão com sumac, salsa fresca, cebola e tomate assado",
+    alt: "Close-up of charcoal-grilled Lebanese kafta with sumac lemon, fresh parsley, onions, and roasted tomato",
     frameClass: "block aspect-[2/3] w-full max-w-[840px]",
     width: 960,
     height: 1440,
@@ -75,7 +75,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-6",
     image: "/assets/optimized/cinematic/featured-batch-6.webp",
-    alt: "Folhas de videira recheadas (warak enab) com sementes de romã, hortelã e salada fresca",
+    alt: "Stuffed grape leaves (warak enab) glazed with olive oil, pomegranate seeds, mint, and garden salad",
     frameClass: "block aspect-[1/1] sm:aspect-[4/3] w-full max-w-[920px]",
     width: 960,
     height: 720,
@@ -84,7 +84,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-7",
     image: "/assets/optimized/cinematic/featured-batch-7.webp",
-    alt: "Asas de frango grelhadas com pão árabe tostado, batatas fritas douradas e molhos",
+    alt: "Grilled chicken wings with toasted Arabic flatbread, golden fries, garlic dip, and dipping sauces",
     frameClass: "block aspect-[1/1] sm:aspect-[4/3] w-full max-w-[920px]",
     objectPositionClass: "object-[32%_50%]",
     width: 960,
@@ -94,7 +94,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-8",
     image: "/assets/optimized/cinematic/featured-batch-8.webp",
-    alt: "Salada de beterraba fresca com cebola roxa, romã, sésamo, rabanete e alface",
+    alt: "Vibrant beetroot salad with red onion, pomegranate seeds, sesame, radish, and crisp lettuce",
     frameClass: "block aspect-[1/1] sm:aspect-[4/3] w-full max-w-[920px]",
     width: 960,
     height: 720,
@@ -103,7 +103,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-9",
     image: "/assets/optimized/cinematic/featured-batch-9.webp",
-    alt: "Salada de beterraba acompanhada de falafel crocante com limão, pão com sésamo e romã",
+    alt: "Beetroot salad paired with crispy falafel, lemon wedges, sesame bread, and pomegranate",
     frameClass: "block aspect-[4/5] sm:aspect-[960/990] w-full max-w-[840px]",
     width: 960,
     height: 990,
@@ -112,7 +112,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-10",
     image: "/assets/optimized/cinematic/featured-batch-10.webp",
-    alt: "Quatro rolinhos de queijo libaneses dourados e crocantes sobre alface fresca",
+    alt: "Four golden crispy Lebanese cheese rolls served on fresh green lettuce",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1030] w-full max-w-[840px]",
     width: 960,
     height: 1030,
@@ -121,7 +121,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-11",
     image: "/assets/optimized/cinematic/featured-batch-11.webp",
-    alt: "Sumo de romã fresco com gelo acompanhado de kibbeh crocante e fígado de frango com limão e melaço de romã",
+    alt: "Chilled pomegranate juice with ice paired with crispy fried kibbeh and chicken liver with lemon molasses",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1026] w-full max-w-[840px]",
     width: 960,
     height: 1026,
@@ -130,7 +130,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-12",
     image: "/assets/optimized/cinematic/featured-batch-12.webp",
-    alt: "Rolinhos crocantes dourados em massa kataifi servidos sobre alface fresca com tomate-cereja e cogumelos grelhados",
+    alt: "Crispy golden kataifi-wrapped shrimp rolls served over fresh lettuce with cherry tomatoes and grilled mushrooms",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1026] w-full max-w-[840px]",
     width: 960,
     height: 1026,
@@ -139,7 +139,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-13",
     image: "/assets/optimized/cinematic/featured-batch-13.webp",
-    alt: "Makanek libanesas tradicionais em melaço de romã com pinhões dourados e folhas de hortelã fresca",
+    alt: "Traditional Lebanese makanek sausages glazed in pomegranate molasses with toasted pine nuts and fresh mint",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1118] w-full max-w-[840px]",
     width: 960,
     height: 1118,
@@ -148,7 +148,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-14",
     image: "/assets/optimized/cinematic/featured-batch-14.webp",
-    alt: "Espetos de kafta grelhada na brasa com pão pita, batatas fritas e baba ghanoush cremoso com romã e hortelã",
+    alt: "Charcoal-grilled kafta skewers with flatbread and fries paired with creamy baba ghanoush topped with pomegranate seeds",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1125] w-full max-w-[840px]",
     width: 960,
     height: 1125,
@@ -157,7 +157,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-15",
     image: "/assets/optimized/cinematic/featured-batch-15.webp",
-    alt: "Shish tawook grelhado com pão pita tostado, batatas fritas douradas, tomate, cebola roxa e pimento assado",
+    alt: "Grilled chicken shish tawook with toasted spiced flatbread, golden fries, roasted tomato, onion, and green pepper",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1027] w-full max-w-[840px]",
     width: 960,
     height: 1027,
@@ -166,7 +166,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-16",
     image: "/assets/optimized/cinematic/featured-batch-16.webp",
-    alt: "Sobremesas libanesas com kunafa dourada e osmaliyeh branca com pistácio picado, morangos frescos e sementes de romã",
+    alt: "Lebanese desserts featuring golden kunafa and white osmaliyeh topped with pistachios, fresh strawberries, and pomegranate seeds",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1132] w-full max-w-[840px]",
     width: 960,
     height: 1132,
@@ -175,7 +175,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-17",
     image: "/assets/optimized/cinematic/featured-batch-17.webp",
-    alt: "Espetos de kafta grelhada na brasa sobre pão pita temperado com salsa fresca, cebola roxa, tomate assado e limão",
+    alt: "Charcoal-grilled kafta skewers served over spiced flatbread with fresh parsley, red onion, roasted tomato, and lemon",
     frameClass: "block aspect-[4/5] sm:aspect-[960/1027] w-full max-w-[840px]",
     width: 960,
     height: 1027,
@@ -184,7 +184,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-18",
     image: "/assets/optimized/cinematic/featured-batch-18.webp",
-    alt: "Salada tabule libanesa fresca com salsa picada, tomate, fatia de limão, folha de alface romana e azeite virgem extra",
+    alt: "Fresh Lebanese tabbouleh salad with chopped parsley, tomato, lemon slice, romaine lettuce, and extra virgin olive oil",
     frameClass: "block aspect-[3/4] w-full max-w-[840px]",
     width: 960,
     height: 1280,
@@ -193,7 +193,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-19",
     image: "/assets/optimized/cinematic/featured-batch-19.webp",
-    alt: "Mesa completa de pequeno-almoço libanês com ovos na frigideira, camarões, labneh, homus, omelete, croissants, azeitonas e legumes frescos",
+    alt: "Full Lebanese breakfast spread with skillet eggs, shrimp, labneh, hummus, omelette, croissants, olives, and fresh vegetables",
     frameClass: "block aspect-[4/5] sm:aspect-[960/989] w-full max-w-[840px]",
     width: 960,
     height: 989,
@@ -202,7 +202,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-20",
     image: "/assets/optimized/cinematic/featured-batch-20.webp",
-    alt: "Salada de rúcula e queijo halloumi grelhado com rabanete, tomate e molho de melaço de romã",
+    alt: "Arugula and grilled halloumi cheese salad with radish, tomato, and pomegranate molasses dressing",
     frameClass: "block aspect-[3/4] sm:aspect-[960/1132] w-full max-w-[840px]",
     width: 960,
     height: 1132,
@@ -211,7 +211,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-21",
     image: "/assets/optimized/cinematic/featured-batch-21.webp",
-    alt: "Halawet el Jibn recheada com creme ashta, pistácio picado e frutas cristalizadas",
+    alt: "Halawet el Jibn filled with ashta cream, chopped pistachios, and candied fruit",
     frameClass: "block aspect-[3/4] w-full max-w-[840px]",
     width: 960,
     height: 1280,
@@ -220,7 +220,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-batch-22",
     image: "/assets/optimized/cinematic/featured-batch-22.webp",
-    alt: "Sobremesa libanesa Ghazal el Banat com gelado, calda de chocolate e pistácio picado",
+    alt: "Lebanese Ghazal el Banat dessert with ice cream, chocolate sauce, and chopped pistachios",
     frameClass: "block aspect-[3/4] w-full max-w-[840px]",
     width: 960,
     height: 1280,
@@ -229,7 +229,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-expansion-1",
     image: "/assets/optimized/cinematic/featured-expansion-1.webp",
-    alt: "Seleção de entradas quentes libanesas em frigideiras de ferro com camarões, lulas, makanek, asas grelhadas, rolinhos crocantes, batata harra e azeitonas",
+    alt: "Warm Lebanese mezze spread in cast-iron skillets with shrimp, calamari, makanek, wings, rolls, batata harra, and olives",
     frameClass: "block aspect-[3/4] sm:aspect-[4/5] w-full max-w-[840px]",
     width: 960,
     height: 1200,
@@ -238,7 +238,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-expansion-2",
     image: "/assets/optimized/cinematic/featured-expansion-2.webp",
-    alt: "Pequeno-almoço libanês completo na esplanada com homus, labneh, pão árabe fresco, manakish de zaatar, saladas e sumos naturais",
+    alt: "Full Lebanese breakfast on the terrace with hummus, labneh, fresh pita, zaatar manakish, salads, and fresh juices",
     frameClass: "block aspect-[3/4] sm:aspect-[4/5] w-full max-w-[840px]",
     width: 960,
     height: 1136,
@@ -247,7 +247,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-expansion-3",
     image: "/assets/optimized/cinematic/featured-expansion-3.webp",
-    alt: "Homus tradicional cremoso com grão-de-bico inteiro, azeite virgem extra, páprica e folhas de hortelã fresca",
+    alt: "Creamy traditional hummus with whole chickpeas, extra virgin olive oil, paprika, and fresh mint",
     frameClass: "block aspect-[5/4] sm:aspect-[16/9] w-full max-w-[960px]",
     width: 1200,
     height: 676,
@@ -256,7 +256,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-expansion-4",
     image: "/assets/optimized/cinematic/featured-expansion-4.webp",
-    alt: "Mesa libanesa com pão pita quente acabado de sair do forno, homus com carne temperada e pinhões e ovos mexidos na frigideira",
+    alt: "Lebanese table with freshly baked pita bread, hummus with meat and pine nuts, and skillet eggs",
     frameClass: "block aspect-[5/4] sm:aspect-[16/9] w-full max-w-[960px]",
     width: 960,
     height: 540,
@@ -265,7 +265,7 @@ const CINEMATIC_DISHES: CinematicDish[] = [
   {
     id: "featured-expansion-5",
     image: "/assets/optimized/cinematic/featured-expansion-5.webp",
-    alt: "Banquete de mezze libanês com homus, mutabbal de beterraba, baba ghanoush, cesto de pão pita com sésamo, espetos grelhados e saladas frescas",
+    alt: "Lebanese mezze feast with hummus, beetroot mutabal, baba ghanoush, sesame pita, grilled skewers, and fresh salads",
     frameClass: "block aspect-[3/4] sm:aspect-[4/5] w-full max-w-[840px]",
     width: 960,
     height: 1152,

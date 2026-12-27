@@ -1,4 +1,4 @@
-export type LanguageCode = "en" | "ar-LB" | "ar";
+export type LanguageCode = "en" | "ar";
 
 export interface LanguageDefinition {
   code: LanguageCode;
@@ -13,8 +13,7 @@ export interface LanguageDefinition {
 /**
  * Supported languages (shared by both the top header selector and the mobile menu selector):
  * 1. English (default, LTR)
- * 2. Lebanese Arabic (RTL, natural Lebanese dialect)
- * 3. Modern Standard Arabic (RTL, MSA)
+ * 2. Arabic (RTL)
  */
 export const SUPPORTED_LANGUAGES: LanguageDefinition[] = [
   {
@@ -27,17 +26,8 @@ export const SUPPORTED_LANGUAGES: LanguageDefinition[] = [
     isTranslated: true,
   },
   {
-    code: "ar-LB",
-    label: "Lebanese",
-    nativeLabel: "لبناني",
-    shortCode: "LB",
-    flag: "🇱🇧",
-    dir: "rtl",
-    isTranslated: true,
-  },
-  {
     code: "ar",
-    label: "Arabic",
+    label: "العربية",
     nativeLabel: "العربية",
     shortCode: "AR",
     flag: "🇸🇦",
@@ -51,8 +41,7 @@ export const LANGUAGE_MAP = new Map<string, LanguageDefinition>(
 );
 
 export function normalizeLanguageCode(code: string | null | undefined): LanguageCode {
-  if (code === "ar-LB") return "ar-LB";
-  if (code === "ar") return "ar";
+  if (code === "ar" || code === "ar-LB") return "ar";
   return "en";
 }
 

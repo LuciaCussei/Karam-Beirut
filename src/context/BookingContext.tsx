@@ -11,6 +11,8 @@ import {
 interface BookingDraft {
   customerName: string;
   customerPhone: string;
+  bookingDate: string;
+  bookingTime: string;
   guestCount: number;
   selectedDishIds: string[];
   message: string;
@@ -19,11 +21,15 @@ interface BookingDraft {
 interface BookingContextValue {
   customerName: string;
   customerPhone: string;
+  bookingDate: string;
+  bookingTime: string;
   guestCount: number;
   selectedDishIds: string[];
   message: string;
   setCustomerName: (value: string) => void;
   setCustomerPhone: (value: string) => void;
+  setBookingDate: (value: string) => void;
+  setBookingTime: (value: string) => void;
   setGuestCount: (value: number) => void;
   setMessage: (value: string) => void;
   toggleDish: (dishId: string) => void;
@@ -36,6 +42,8 @@ const STORAGE_KEY = "karam-beirut-booking-draft";
 const DEFAULT_DRAFT: BookingDraft = {
   customerName: "",
   customerPhone: "",
+  bookingDate: "",
+  bookingTime: "",
   guestCount: 2,
   selectedDishIds: [],
   message: "",
@@ -61,6 +69,10 @@ function loadDraft(): BookingDraft {
         typeof parsed.customerName === "string" ? parsed.customerName : "",
       customerPhone:
         typeof parsed.customerPhone === "string" ? parsed.customerPhone : "",
+      bookingDate:
+        typeof parsed.bookingDate === "string" ? parsed.bookingDate : "",
+      bookingTime:
+        typeof parsed.bookingTime === "string" ? parsed.bookingTime : "",
       guestCount: guests,
       selectedDishIds: Array.from(new Set(validIds)),
       message: typeof parsed.message === "string" ? parsed.message : "",
@@ -96,6 +108,14 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   const setCustomerPhone = useCallback((value: string) => {
     setDraft((prev) => ({ ...prev, customerPhone: value }));
+  }, []);
+
+  const setBookingDate = useCallback((value: string) => {
+    setDraft((prev) => ({ ...prev, bookingDate: value }));
+  }, []);
+
+  const setBookingTime = useCallback((value: string) => {
+    setDraft((prev) => ({ ...prev, bookingTime: value }));
   }, []);
 
   const setGuestCount = useCallback((value: number) => {
@@ -135,11 +155,15 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     () => ({
       customerName: draft.customerName,
       customerPhone: draft.customerPhone,
+      bookingDate: draft.bookingDate,
+      bookingTime: draft.bookingTime,
       guestCount: draft.guestCount,
       selectedDishIds: draft.selectedDishIds,
       message: draft.message,
       setCustomerName,
       setCustomerPhone,
+      setBookingDate,
+      setBookingTime,
       setGuestCount,
       setMessage,
       toggleDish,
@@ -150,6 +174,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
       draft,
       setCustomerName,
       setCustomerPhone,
+      setBookingDate,
+      setBookingTime,
       setGuestCount,
       setMessage,
       toggleDish,

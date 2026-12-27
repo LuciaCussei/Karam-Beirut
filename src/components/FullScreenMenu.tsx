@@ -125,7 +125,7 @@ export function FullScreenMenu({
           </div>
         </div>
 
-        {/* Navigation Buttons including Language / Idioma selector */}
+        {/* Navigation Buttons including Language selector */}
         <nav
           aria-label={t.nav.primaryPagesAria}
           className="my-3 flex w-full flex-col gap-2 sm:my-4 sm:gap-2.5"
@@ -227,7 +227,7 @@ export function FullScreenMenu({
             />
           </div>
 
-          {/* Second Language Selector — Golden Pill + Expandable 3-Language Panel */}
+          {/* Language Selector — Golden Pill + Expandable English / Arabic Panel */}
           <div className="karam-menu-item-enter" style={{ animationDelay: "165ms" }}>
             <button
               type="button"

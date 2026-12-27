@@ -114,6 +114,8 @@ export interface UiTranslations {
     namePlaceholder: string;
     phoneLabel: string;
     phonePlaceholder: string;
+    dateLabel: string;
+    timeLabel: string;
     guestsLabel: string;
     decreaseGuestsAria: string;
     increaseGuestsAria: string;
@@ -131,11 +133,15 @@ export interface UiTranslations {
     sendWhatsApp: string;
     errorName: string;
     errorPhone: string;
+    errorDate: string;
+    errorTime: string;
     openingNotice: string;
     tapIfNeeded: string;
     whatsAppTitle: string;
     whatsAppName: string;
     whatsAppPhone: string;
+    whatsAppDate: string;
+    whatsAppTime: string;
     whatsAppGuests: string;
     whatsAppDishes: string;
     whatsAppMessage: string;
@@ -170,6 +176,14 @@ export interface UiTranslations {
     iosStep2: string;
     offlineNotice: string;
   };
+  cookies: {
+    barAria: string;
+    barText: string;
+    accept: string;
+    decline: string;
+    preferences: string;
+    closeAria: string;
+  };
 }
 
 export const EN_TRANSLATIONS: UiTranslations = {
@@ -196,7 +210,7 @@ export const EN_TRANSLATIONS: UiTranslations = {
   },
   langSelector: {
     buttonAria: "Select language",
-    menuButtonLabel: "Language / Idioma",
+    menuButtonLabel: "Language",
   },
   hero: {
     heroAria: "Karam Beirut Hero",
@@ -296,6 +310,8 @@ export const EN_TRANSLATIONS: UiTranslations = {
     namePlaceholder: "Full name",
     phoneLabel: "Phone / WhatsApp Number *",
     phonePlaceholder: "+971 50 000 0000",
+    dateLabel: "Date *",
+    timeLabel: "Time *",
     guestsLabel: "Number of Guests *",
     decreaseGuestsAria: "Decrease guests",
     increaseGuestsAria: "Increase guests",
@@ -315,11 +331,15 @@ export const EN_TRANSLATIONS: UiTranslations = {
     sendWhatsApp: "Send via WhatsApp",
     errorName: "Please enter your name.",
     errorPhone: "Please enter a valid phone or WhatsApp number.",
+    errorDate: "Please select a date for your reservation.",
+    errorTime: "Please select a time for your reservation.",
     openingNotice: "Opening WhatsApp with your message to",
     tapIfNeeded: "Tap here if needed.",
     whatsAppTitle: "Karam Beirut (The Dubai Mall)",
     whatsAppName: "Name",
     whatsAppPhone: "Phone",
+    whatsAppDate: "Date",
+    whatsAppTime: "Time",
     whatsAppGuests: "Guests",
     whatsAppDishes: "Selected Dishes",
     whatsAppMessage: "Message",
@@ -355,6 +375,14 @@ export const EN_TRANSLATIONS: UiTranslations = {
     iosStep2: "2. Choose Add to Home Screen.",
     offlineNotice: "Offline mode — showing saved photos & menu",
   },
+  cookies: {
+    barAria: "Cookie notice",
+    barText: "We use cookies to enhance your browsing experience.",
+    accept: "Accept",
+    decline: "Decline",
+    preferences: "Cookie Preferences",
+    closeAria: "Close cookie notice",
+  },
 };
 
 export const AR_TRANSLATIONS: UiTranslations = {
@@ -381,7 +409,7 @@ export const AR_TRANSLATIONS: UiTranslations = {
   },
   langSelector: {
     buttonAria: "اختر اللغة",
-    menuButtonLabel: "اللغة / Language",
+    menuButtonLabel: "اللغة",
   },
   hero: {
     heroAria: "الواجهة الرئيسية لمطعم كرم بيروت",
@@ -477,6 +505,8 @@ export const AR_TRANSLATIONS: UiTranslations = {
     namePlaceholder: "الاسم الكامل",
     phoneLabel: "رقم الهاتف / واتساب *",
     phonePlaceholder: "+971 50 000 0000",
+    dateLabel: "التاريخ *",
+    timeLabel: "الوقت *",
     guestsLabel: "عدد الضيوف *",
     decreaseGuestsAria: "تقليل عدد الضيوف",
     increaseGuestsAria: "زيادة عدد الضيوف",
@@ -494,11 +524,15 @@ export const AR_TRANSLATIONS: UiTranslations = {
     sendWhatsApp: "إرسال عبر واتساب",
     errorName: "يرجى إدخال اسمك.",
     errorPhone: "يرجى إدخال رقم هاتف أو واتساب صحيح.",
+    errorDate: "يرجى اختيار تاريخ الحجز.",
+    errorTime: "يرجى اختيار وقت الحجز.",
     openingNotice: "جاري فتح واتساب مع رسالتك إلى",
     tapIfNeeded: "اضغط هنا إذا لم يفتح.",
     whatsAppTitle: "كرم بيروت (دبي مول)",
     whatsAppName: "الاسم",
     whatsAppPhone: "الهاتف",
+    whatsAppDate: "التاريخ",
+    whatsAppTime: "الوقت",
     whatsAppGuests: "عدد الضيوف",
     whatsAppDishes: "الأطباق المختارة",
     whatsAppMessage: "الرسالة",
@@ -533,194 +567,22 @@ export const AR_TRANSLATIONS: UiTranslations = {
     iosStep2: "2. اختر إضافة إلى الشاشة الرئيسية.",
     offlineNotice: "وضع عدم الاتصال — عرض القائمة والصور المحفوظة",
   },
-};
-
-export const AR_LB_TRANSLATIONS: UiTranslations = {
-  meta: {
-    title: "كرم بيروت — دبي مول",
-    brandName: "كرم بيروت",
-    mallLabel: "دبي مول",
-    returnHomeAria: "ارجع عالصفحة الرئيسية لكرم بيروت",
-    whatsAppAria: "كرم بيروت عالواتساب",
-    close: "سكّر",
-  },
-  nav: {
-    home: "الرئيسية",
-    menu: "المينيو",
-    about: "عن المطعم",
-    gallery: "الصور",
-    location: "الموقع",
-    booking: "الحجز",
-    bookViaWhatsApp: "احجز عالواتساب",
-    openMenuAria: "افتح القائمة",
-    closeMenuAria: "سكّر القائمة",
-    siteMenuAria: "قائمة الموقع",
-    primaryPagesAria: "الصفحات الأساسية",
-  },
-  langSelector: {
-    buttonAria: "اختار اللغة",
-    menuButtonLabel: "اللغة / Language",
-  },
-  hero: {
-    heroAria: "الواجهة الرئيسية لمطعم كرم بيروت",
-    exploreMenu: "شوف المينيو",
-    featuredLead: "أطباقنا",
-    featuredAccent: "المميّزة",
-    featuredSubtitle: "تشكيلة من أطيب الأطباق يلّي بحبوها ضيوفنا",
-    openLabel: "فاتح",
-    openingHoursAria: "أوقات الشغل والواتساب",
-    photoLabel: (i, total) => `صورة ${i} من ${total}`,
-    zoomImageAria: (i) => `كبّر الصورة ${i}`,
-    exteriorAlt: "واجهة مطعم كرم بيروت والتراس برّا بدبي مول",
-    fountainAlt: "عرض نافورة دبي بالليل ومنظر البلد المضي",
-  },
-  menu: {
-    ourWord: "المينيو",
-    menuWord: "تبعنا",
-    subtitleLine1: "مشوار أكل لبناني أصيل",
-    subtitleLine2: "ونكهات ما بتتنسى",
-    categoriesAria: "أقسام المينيو",
-    viewPhotoAria: (name) => `شوف صورة ${name}`,
-    rights: "© 2026 كرم بيروت. كل الحقوق محفوظة.",
-  },
-  gallery: {
-    title: "الصور",
-    subtitle: "اكبس على أي صورة لتشوفها بحجمها الكامل.",
-    openImageAria: (alt) => `افتح صورة المعرض: ${alt}`,
-    exteriorCaption: "كرم بيروت — واجهة وتراس دبي مول",
-    selectionCaption: (i) => `تشكيلة أكل مميّزة ${i}`,
-  },
-  lightbox: {
-    viewerAria: "عارض صور الأطباق",
-    closeAria: "سكّر عارض الصور",
-    prevAria: "الصورة اللي قبل",
-    nextAria: "الصورة اللي بعد",
-  },
-  about: {
-    aboutLead: "عن",
-    restaurantAccent: "المطعم",
-    bookViaWhatsApp: "احجز عالواتساب",
-    exploreMenu: "شوف المينيو",
-    emblemAlt: "شعار كرم بيروت",
-    exteriorAlt: "واجهة مطعم كرم بيروت والتراس برّا بدبي مول",
-    introHeading: "تعرّف عالمطعم",
-    introBody:
-      "مطعم كرم بيروت بدبي مول مطعم لبناني معروف بتقييم 4.7 نجوم، منقدّم فيه أطيب المازا اللبنانية والمشاوي عالفحم والمعجّنات الطازة بضيافة لبنانية دافية متل البيت.",
-    viewHeading: "إطلالة برج خليفة والنافورة",
-    viewBody:
-      "موجودين بالطابق الأرضي السفلي (LG) بدبي مول عشارع المركز المالي حد برج خليفة، ومعنا قعدة تراس بتشرح القلب بتطل دغري عنافورة دبي.",
-    hoursHeading: "أوقات الدوام، الأسعار وسهولة الدخول",
-    hoursBody:
-      "فاتحين كل يوم من الـ 09:00 للـ 00:00 (نص الليل). معدّل الصرف بين 50 و300 درهم للشخص، والمدخل والقعدات مهيّأة للكراسي المتحركة.",
-  },
-  location: {
-    title: "الموقع",
-    venueName: "كرم بيروت — دبي مول",
-    floorLabel: "الطابق الأرضي السفلي (LG) · دبي مول",
-    highlight: "إطلالة عابرج خليفة والنافورة",
-    cuisineLabel: "مطعم لبناني",
-    accessibility: "مهيّأ للكراسي المتحركة",
-    addressLine:
-      "شارع المركز المالي، عشارع الشيخ زايد، حد برج خليفة - دبي مول - دبي - الإمارات العربية المتحدة",
-    dailyHoursLabel: "الإثنين – الأحد · 09:00 – 00:00 (نص الليل)",
-    priceRange: "50 – 300 درهم",
-    rating: "التقييم",
-    cuisine: "الأكل",
-    lebanese: "لبناني",
-    dailyHours: "الدوام اليومي",
-    avgSpend: "معدّل الصرف",
-    address: "العنوان",
-    openingHours: "أوقات الفتح",
-    telephone: "التلفون",
-    whatsapp: "واتساب",
-    chatDirectly: "احكينا دغري",
-    email: "الإيميل",
-    getDirections: "دلّني عخرايط غوغل",
-    bookOrderWhatsApp: "احجز / اطلب عالواتساب",
-    howToGetThere: "كيف بتوصل لعندنا",
-    step1Title: "1. الطريق والمدخل",
-    step1Body: "خود شارع المركز المالي عشارع الشيخ زايد حد برج خليفة وفوت عادبي مول.",
-    step2Title: "2. جوّات المول",
-    step2Body: "انزل عالطابق الأرضي السفلي (LG) وتابع اللوحات باتجاه الواجهة المائية ونافورة دبي.",
-    step3Title: "3. الوصول والتراس",
-    step3Body: "دوّر عواجهة كرم بيروت الخضرا والدهبية مع قعدات مريحة والتراس يلّي بيطل عابرج خليفة.",
-    interactiveMapLabel: "خريطة تفاعلية · دبي مول",
-    fullMap: "الخريطة الكاملة",
-  },
-  booking: {
-    bookWord: "احجز",
-    nowWord: "هلّق",
-    subtitle: "عبّي معلوماتك، نقّي أطباقك يلّي بتحبها، وابعت رسالتك دغري عالواتساب.",
-    nameLabel: "اسمك الكامل *",
-    namePlaceholder: "اكتب اسمك الكامل",
-    phoneLabel: "رقم التلفون / الواتساب *",
-    phonePlaceholder: "+971 50 000 0000",
-    guestsLabel: "كم شخص جايين؟ *",
-    decreaseGuestsAria: "نقّص عدد الأشخاص",
-    increaseGuestsAria: "زيد عدد الأشخاص",
-    person: "شخص",
-    people: "أشخاص",
-    selectedDishes: "الأطباق يلّي نقّيتها",
-    clearAll: "امسح الكل",
-    removeDishAria: (name) => `شيل ${name}`,
-    chooseDishes: "نقّي الأطباق",
-    editDishes: "عدّل الأطباق يلّي نقّيتها",
-    chooseDishesHint: "اكبس على نقّي الأطباق لتختار كل الصحون والمشروبات يلّي عبالك.",
-    messageLabel: "رسالتك",
-    messageHint: "اكتبلنا قديش بدك من كل صحن، كيف بتحبّه، وإذا في أي طلب خاص.",
-    messagePlaceholder: "مثلاً: 2 حمص، 1 مشاوي مشكلة، 3 عصير برتقال فريش — طاولة برّا لـ 4 أشخاص.",
-    sendWhatsApp: "ابعت عالواتساب",
-    errorName: "يا ريت تكتب اسمك.",
-    errorPhone: "يا ريت تحط رقم تلفون أو واتساب مزبوط.",
-    openingNotice: "عم يفتح الواتساب مع رسالتك للرقم",
-    tapIfNeeded: "اكبس هون إذا ما فتح.",
-    whatsAppTitle: "كرم بيروت (دبي مول)",
-    whatsAppName: "الاسم",
-    whatsAppPhone: "التلفون",
-    whatsAppGuests: "عدد الأشخاص",
-    whatsAppDishes: "الأطباق المختارة",
-    whatsAppMessage: "الرسالة",
-    defaultReservationMsg: "مرحبا كرم بيروت (دبي مول)، بدي احجز طاولة عندكن.",
-  },
-  chooseDishes: {
-    chooseWord: "نقّي",
-    dishesWord: "أطباقك",
-    subtitle: "اكبس على كل طبق بدك تضيفه عرسالة الواتساب.",
-    backToBooking: "ارجع عالحجز",
-    searchPlaceholder: "دوّر عاطبق...",
-    clearSearchAria: "امسح البحث",
-    categoriesAria: "أقسام الأطباق",
-    noMatches: "ما لقينا شي بيشبه",
-    showAll: "فرجيني كل الأطباق",
-    tapToSelect: "اكبس لتنقّي الأطباق",
-    oneSelected: "نقّيت طبق واحد",
-    manySelected: "أطباق نقّيتها",
-    addedAuto: "بتنضاف لحالها عحجزك",
-    done: "خلّصت",
-    clear: "امسح",
-  },
-  errorBoundary: {
-    message: "صار في خطأ صغير وقت فتحت الصفحة. جرّب تعمل ريفريش لتكمّل.",
-    reload: "رجّع حمّل الصفحة",
-  },
-  pwa: {
-    installApp: "نزّل التطبيق",
-    installOnIOS: "ضيفه عالشاشة الرئيسية",
-    iosTitle: "التثبيت على iPhone / iPad",
-    iosStep1: "1. اكبس زر المشاركة (Share) بـ Safari.",
-    iosStep2: "2. اختار إضافة للشاشة الرئيسية.",
-    offlineNotice: "ما في إنترنت — عم نعرضلك المينيو والصور المحفوظة",
+  cookies: {
+    barAria: "إشعار ملفات تعريف الارتباط",
+    barText: "نستخدم ملفات تعريف الارتباط لتحسين تجربتك.",
+    accept: "قبول",
+    decline: "رفض",
+    preferences: "تفضيلات ملفات الارتباط",
+    closeAria: "إغلاق إشعار ملفات تعريف الارتباط",
   },
 };
 
-export const TRANSLATIONS: Record<"en" | "ar-LB" | "ar", UiTranslations> = {
+export const TRANSLATIONS: Record<"en" | "ar", UiTranslations> = {
   en: EN_TRANSLATIONS,
-  "ar-LB": AR_LB_TRANSLATIONS,
   ar: AR_TRANSLATIONS,
 };
 
 export function getTranslationsForCode(code: string): UiTranslations {
-  if (code === "ar-LB") return AR_LB_TRANSLATIONS;
-  if (code === "ar") return AR_TRANSLATIONS;
+  if (code === "ar" || code === "ar-LB") return AR_TRANSLATIONS;
   return EN_TRANSLATIONS;
 }
